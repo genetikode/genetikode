@@ -31,9 +31,139 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Product category filter
+  // Global drag state to prevent opening modal while sliding
+  let isSliderDragging = false;
+  let hasSliderDragged = false;
+
+  // True Slide Engine (Slide Not Scroll)
+  let currentSlide = 0;
+  const track = document.getElementById("products-track");
+  const prevBtn = document.getElementById("slider-prev");
+  const nextBtn = document.getElementById("slider-next");
+  const pagination = document.getElementById("slider-pagination");
   const filterButtons = document.querySelectorAll(".filter-pill");
   const productCards = document.querySelectorAll(".product-card[data-category]");
+
+  const getVisibleCards = () => (track ? Array.from(track.querySelectorAll(".product-card:not(.is-hidden)")) : []);
+
+  const updateSlidePosition = () => {
+    if (!track) return;
+    const visible = getVisibleCards();
+    const count = visible.length;
+    if (!count) {
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      if (pagination) pagination.innerHTML = "";
+      return;
+    }
+
+    const viewportWidth = track.parentElement ? track.parentElement.offsetWidth : window.innerWidth;
+    let cardsPerView = 3;
+    if (viewportWidth < 680) cardsPerView = 1;
+    else if (viewportWidth < 1024) cardsPerView = 2;
+
+    const maxSlide = Math.max(0, count - cardsPerView);
+    if (currentSlide > maxSlide) currentSlide = maxSlide;
+    if (currentSlide < 0) currentSlide = 0;
+
+    const firstCard = visible[0];
+    const cardWidth = firstCard ? firstCard.offsetWidth : 360;
+    const gap = 22;
+    const offset = currentSlide * (cardWidth + gap);
+
+    track.style.transform = `translateX(-${offset}px)`;
+
+    if (prevBtn) prevBtn.disabled = currentSlide <= 0;
+    if (nextBtn) nextBtn.disabled = currentSlide >= maxSlide || maxSlide === 0;
+
+    if (pagination) {
+      const totalPages = maxSlide + 1;
+      pagination.innerHTML = "";
+      if (totalPages > 1) {
+        for (let i = 0; i < totalPages; i++) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = `slider-dot ${i === currentSlide ? "is-active" : ""}`;
+          dot.setAttribute("aria-label", `Slide to card ${i + 1}`);
+          dot.addEventListener("click", () => {
+            currentSlide = i;
+            updateSlidePosition();
+          });
+          pagination.appendChild(dot);
+        }
+      }
+    }
+  };
+
+  if (track) {
+    if (prevBtn) {
+      prevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (currentSlide > 0) {
+          currentSlide--;
+          updateSlidePosition();
+        }
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        currentSlide++;
+        updateSlidePosition();
+      });
+    }
+
+    // Touch swipe support
+    let touchStartX = 0;
+    track.addEventListener("touchstart", (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    track.addEventListener("touchend", (e) => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (diff > 45) {
+        currentSlide++;
+        updateSlidePosition();
+      } else if (diff < -45) {
+        currentSlide--;
+        updateSlidePosition();
+      }
+    }, { passive: true });
+
+    // Mouse drag swipe support
+    let mouseStartX = 0;
+    let isMouseDown = false;
+    track.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      mouseStartX = e.clientX;
+      isMouseDown = true;
+      hasSliderDragged = false;
+    });
+
+    window.addEventListener("mouseup", (e) => {
+      if (!isMouseDown) return;
+      isMouseDown = false;
+      const diff = mouseStartX - e.clientX;
+      if (Math.abs(diff) > 8) {
+        hasSliderDragged = true;
+        setTimeout(() => { hasSliderDragged = false; }, 60);
+      }
+      if (diff > 50) {
+        currentSlide++;
+        updateSlidePosition();
+      } else if (diff < -50) {
+        currentSlide--;
+        updateSlidePosition();
+      }
+    });
+
+    window.addEventListener("resize", updateSlidePosition);
+    window.addEventListener("load", updateSlidePosition);
+    setTimeout(updateSlidePosition, 50);
+    setTimeout(updateSlidePosition, 200);
+  }
+
   if (filterButtons.length && productCards.length) {
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -46,6 +176,9 @@ document.addEventListener("DOMContentLoaded", () => {
           const show = filter === "all" || category.split(" ").includes(filter);
           card.classList.toggle("is-hidden", !show);
         });
+
+        currentSlide = 0;
+        updateSlidePosition();
       });
     });
   }
@@ -177,6 +310,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const openWinModal = (card) => {
+      if (hasSliderDragged) return;
       clearTimeout(closeTimer);
       winOverlay.classList.remove("is-closing", "is-minimizing");
       winWindow.classList.remove("is-maximized");
@@ -319,6 +453,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (statusEl) {
         statusEl.textContent = "Opening your email client to send your inquiry to info@genetikode.com.";
+      }
+    });
+  }
+
+  // Team detailed bio modal (Samreen Raeen)
+  const bioModal = document.getElementById("bioModal");
+  const samreenCard = document.getElementById("samreen-card");
+  const bioModalClose = document.getElementById("bioModalClose");
+
+  if (bioModal && samreenCard) {
+    const openBioModal = () => {
+      bioModal.setAttribute("aria-hidden", "false");
+      samreenCard.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      bioModal.classList.add("is-open");
+      if (bioModalClose) bioModalClose.focus();
+    };
+
+    const closeBioModal = () => {
+      bioModal.classList.remove("is-open");
+      bioModal.setAttribute("aria-hidden", "true");
+      samreenCard.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+      samreenCard.focus();
+    };
+
+    samreenCard.addEventListener("click", openBioModal);
+    samreenCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openBioModal();
+      }
+    });
+
+    if (bioModalClose) {
+      bioModalClose.addEventListener("click", closeBioModal);
+    }
+
+    bioModal.addEventListener("click", (e) => {
+      if (e.target === bioModal) {
+        closeBioModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && bioModal.classList.contains("is-open")) {
+        closeBioModal();
       }
     });
   }

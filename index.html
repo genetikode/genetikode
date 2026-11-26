@@ -8,7 +8,103 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=6.0">
+  <style>
+    /* Direct Slide Engine (Slide Not Scroll) */
+    .products-carousel {
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .products-carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+      border-radius: 20px;
+      padding: 12px 0 20px;
+    }
+    .products-carousel-track {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      gap: 22px !important;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      user-select: none;
+    }
+    .products-carousel-track .product-card {
+      flex: 0 0 calc((100% - 44px) / 3) !important;
+      min-width: 0 !important;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    @media (max-width: 1024px) {
+      .products-carousel-track .product-card {
+        flex: 0 0 calc((100% - 22px) / 2) !important;
+      }
+    }
+    @media (max-width: 680px) {
+      .products-carousel-track .product-card {
+        flex: 0 0 100% !important;
+      }
+    }
+    .carousel-arrow {
+      position: absolute;
+      top: calc(50% - 12px);
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+      color: #1a1a1c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 50;
+      transition: all 0.25s ease;
+    }
+    .carousel-arrow:hover:not(:disabled) {
+      background: #ffffff;
+      color: #147f86;
+      transform: translateY(-50%) scale(1.12);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.26);
+    }
+    .carousel-arrow:disabled {
+      opacity: 0.22;
+      cursor: default;
+      pointer-events: none;
+    }
+    .carousel-arrow-prev {
+      left: -22px;
+    }
+    .carousel-arrow-next {
+      right: -22px;
+    }
+    @media (max-width: 1260px) {
+      .carousel-arrow-prev { left: 8px; }
+      .carousel-arrow-next { right: 8px; }
+    }
+    .visual-brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 76%;
+    }
+    .visual-tagline {
+      font-size: 10px;
+      font-weight: 600;
+      color: #55555c;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+    }
+    .visual-logo-blend {
+      mix-blend-mode: multiply;
+      filter: contrast(1.1);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -41,11 +137,11 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Precision Oncology Genomics</p>
-          <h1>Genomic and methylation analysis built for oncology care.</h1>
+          <p class="eyebrow">Where Precision meets Decision.</p>
+          <h1>Molecular intelligence built for personalized medicine.</h1>
           <p class="lede">
-            Genetikode delivers methylation-based cancer screening, DNA and RNA tumor panels, and ACMG-aligned
-            interpretation software for clinical laboratories and translational teams.
+            WGS, WES, WTS and AI-driven analytics—integrating molecular complexity into meaningful biological insights
+            and intelligent decision support.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#services">Explore Products</a>
@@ -103,177 +199,299 @@
 
         <div class="filter-bar" role="tablist" aria-label="Filter products by category">
           <button class="filter-pill active" type="button" data-filter="all">All Solutions</button>
-          <button class="filter-pill" type="button" data-filter="profiling">Tissue &amp; Liquid</button>
-          <button class="filter-pill" type="button" data-filter="surveillance">MRD &amp; Heme</button>
-          <button class="filter-pill" type="button" data-filter="germline">Hereditary</button>
+          <button class="filter-pill" type="button" data-filter="cardiology">Cardiology</button>
+          <button class="filter-pill" type="button" data-filter="neurology">Neurology</button>
+          <button class="filter-pill" type="button" data-filter="skinbiology">Skinbiology</button>
+          <button class="filter-pill" type="button" data-filter="oncology">Oncology</button>
           <button class="filter-pill" type="button" data-filter="software">AI Software</button>
         </div>
 
-        <div class="products-grid">
-          <article class="product-card" data-category="profiling" data-window-url="pages/ogene-tbx.html" data-window-title="OGENE⁺ TBX — Tissue Profiling" tabindex="0" role="button" aria-label="Open OGENE+ TBX Tissue Profiling">
-            <figure class="product-media-wrap visual-tbx">
-              <span class="media-badge">Tissue Profiling</span>
-              <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                <path d="M35 15C35 40 85 40 85 60C85 80 35 80 35 105" stroke="#720630" stroke-width="3" stroke-linecap="round"/>
-                <path d="M85 15C85 40 35 40 35 60C35 80 85 80 85 105" stroke="#f08a2f" stroke-width="3" stroke-linecap="round"/>
-                <line x1="42" y1="28" x2="78" y2="28" stroke="#720630" stroke-width="2" stroke-linecap="round"/>
-                <line x1="48" y1="44" x2="72" y2="44" stroke="#720630" stroke-width="2" stroke-linecap="round"/>
-                <line x1="48" y1="76" x2="72" y2="76" stroke="#720630" stroke-width="2" stroke-linecap="round"/>
-                <line x1="42" y1="92" x2="78" y2="92" stroke="#720630" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <div class="visual-brand-lockup">
-                <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
-                <span class="visual-variant-tag">TBX</span>
-              </div>
-            </figure>
-            <div class="product-copy">
-              <h3 class="product-title"><span class="product-brand ogene-brand">OGENE<sup class="ogene-plus">+</sup></span> <span class="product-variant">TBX</span></h3>
-              <p class="product-subtitle">Comprehensive DNA &amp; RNA molecular profiling on tissue</p>
-              <ul class="product-details">
-                <li>Comprehensive DNA and RNA profiling from tumor tissue.</li>
-                <li>Detects SNVs, indels, CNVs, gene fusions, and splice variants.</li>
-                <li>Supports therapy selection and clinical trial matching.</li>
-                <li>High tumor-content sequencing for robust variant detection.</li>
-                <li>Ideal for initial diagnostic workup.</li>
-              </ul>
-            </div>
-          </article>
+        <div class="products-carousel">
+          <div class="products-carousel-viewport">
+            <div class="products-carousel-track" id="products-track">
+              <!-- 1. CARDIOGENIK (Cardiology) - NEW FIRST -->
+              <article class="product-card" data-category="cardiology" data-window-title="CARDIOGENIK — Cardiovascular Genomics" tabindex="0" role="button" aria-label="Open CARDIOGENIK Cardiovascular Genomics">
+                <figure class="product-media-wrap visual-cardiogenik">
+                  <span class="media-badge">Cardiology</span>
+                  <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <path d="M20 60 H40 L48 35 L60 85 L70 48 L76 65 L84 60 H105" stroke="#9e1b32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M60 22 C38 6 12 30 18 58 C22 76 60 102 60 102 C60 102 98 76 102 58 C108 30 82 6 60 22 Z" stroke="#9e1b32" stroke-width="1.8" stroke-dasharray="3 4"/>
+                  </svg>
+                  <div class="visual-brand-lockup">
+                    <div class="visual-brand-group">
+                      <img src="assets/cardiogenik-logo.jpg" alt="CARDIOGENIK" class="visual-logo visual-logo-blend" loading="lazy">
+                      <span class="visual-tagline">Decoding Biology. Defining Precision.</span>
+                    </div>
+                    <span class="visual-variant-tag tag-cardio">CARDIO</span>
+                  </div>
+                </figure>
+                <div class="product-copy">
+                  <h3 class="product-title"><span class="product-brand cardio-brand">CARDIOGENIK</span></h3>
+                  <p class="product-subtitle">Cardiovascular genomics, inherited heart disease &amp; polygenic risk profiling</p>
+                  <ul class="product-details">
+                    <li>Comprehensive DNA sequencing for cardiomyopathies, channelopathies, and thoracic aortic aneurysms.</li>
+                    <li>Polygenic Risk Scoring (PRS) for early-stage coronary artery disease (CAD) stratification.</li>
+                    <li>Pharmacogenomics covering statin intolerance, antiplatelet efficacy, and warfarin sensitivity.</li>
+                    <li>Identifies high-impact pathogenic variants for cascade familial testing and intervention.</li>
+                    <li>Actionable clinical genomics designed for preventive cardiology workflows.</li>
+                  </ul>
+                </div>
+              </article>
 
-          <article class="product-card" data-category="profiling" data-window-url="pages/ogene-lbx.html" data-window-title="OGENE⁺ LBX — Liquid Biopsy" tabindex="0" role="button" aria-label="Open OGENE+ LBX Liquid Biopsy">
-            <figure class="product-media-wrap visual-lbx">
-              <span class="media-badge">Liquid Biopsy</span>
-              <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                <path d="M15 62C30 35 48 35 60 62C72 89 90 89 105 62" stroke="#147f86" stroke-width="3" stroke-linecap="round"/>
-                <path d="M15 48C32 76 48 76 60 48C72 20 88 20 105 48" stroke="#720630" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5"/>
-                <circle cx="60" cy="60" r="36" stroke="#147f86" stroke-width="1.5" stroke-dasharray="3 5"/>
-              </svg>
-              <div class="visual-brand-lockup">
-                <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
-                <span class="visual-variant-tag">LBX</span>
-              </div>
-            </figure>
-            <div class="product-copy">
-              <h3 class="product-title"><span class="product-brand ogene-brand">OGENE<sup class="ogene-plus">+</sup></span> <span class="product-variant">LBX</span></h3>
-              <p class="product-subtitle">Blood-based comprehensive DNA &amp; RNA profiling</p>
-              <ul class="product-details">
-                <li>Non-invasive blood-based comprehensive DNA and RNA profiling.</li>
-                <li>Captures real-time tumor heterogeneity.</li>
-                <li>Enables treatment monitoring and resistance detection.</li>
-                <li>Useful when tissue is limited or unavailable.</li>
-                <li>Faster turnaround for dynamic treatment decisions.</li>
-              </ul>
-            </div>
-          </article>
+              <!-- 2. NEUROGENIK (Neurology) - NEW SECOND -->
+              <article class="product-card" data-category="neurology" data-window-title="NEUROGENIK — Neurogenomics" tabindex="0" role="button" aria-label="Open NEUROGENIK Neurogenomics">
+                <figure class="product-media-wrap visual-neurogenik">
+                  <span class="media-badge">Neurology</span>
+                  <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <circle cx="60" cy="60" r="14" stroke="#720630" stroke-width="2.5"/>
+                    <circle cx="28" cy="34" r="8" stroke="#720630" stroke-width="2"/>
+                    <circle cx="92" cy="34" r="8" stroke="#720630" stroke-width="2"/>
+                    <circle cx="34" cy="90" r="9" stroke="#720630" stroke-width="2"/>
+                    <circle cx="86" cy="90" r="9" stroke="#720630" stroke-width="2"/>
+                    <line x1="60" y1="46" x2="34" y2="39" stroke="#720630" stroke-width="1.8" stroke-dasharray="2 3"/>
+                    <line x1="60" y1="46" x2="86" y2="39" stroke="#720630" stroke-width="1.8" stroke-dasharray="2 3"/>
+                    <line x1="52" y1="70" x2="39" y2="84" stroke="#720630" stroke-width="1.8" stroke-dasharray="2 3"/>
+                    <line x1="68" y1="70" x2="81" y2="84" stroke="#720630" stroke-width="1.8" stroke-dasharray="2 3"/>
+                  </svg>
+                  <div class="visual-brand-lockup">
+                    <div class="visual-brand-group">
+                      <img src="assets/neurogenik-logo.jpg" alt="NEUROGENIK" class="visual-logo visual-logo-blend" loading="lazy">
+                      <span class="visual-tagline">Decoding Biology. Defining Precision.</span>
+                    </div>
+                    <span class="visual-variant-tag tag-neuro">NEURO</span>
+                  </div>
+                </figure>
+                <div class="product-copy">
+                  <h3 class="product-title"><span class="product-brand neuro-brand">NEUROGENIK</span></h3>
+                  <p class="product-subtitle">Advanced genomic profiling for neurodegenerative &amp; neurological disorders</p>
+                  <ul class="product-details">
+                    <li>High-resolution panel covering Parkinson's, ALS, frontotemporal dementia, and hereditary ataxias.</li>
+                    <li>Accurate detection of repeat expansions, structural variations, and rare pathogenic point mutations.</li>
+                    <li>Comprehensive assessment of neurodevelopmental and childhood epileptic encephalopathies.</li>
+                    <li>Actionable insights to support clinical trial enrollment and targeted neurotherapeutics.</li>
+                    <li>Integrates functional neuro-pathway annotations with ACMG clinical classification.</li>
+                  </ul>
+                </div>
+              </article>
 
-          <article class="product-card" data-category="surveillance" data-window-title="OGENE⁺ MRD — MRD Monitoring" tabindex="0" role="button" aria-label="Open OGENE+ MRD Monitoring">
-            <figure class="product-media-wrap visual-mrd">
-              <span class="media-badge">MRD Monitoring</span>
-              <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                <circle cx="60" cy="60" r="42" stroke="#10845c" stroke-width="2" stroke-dasharray="4 4"/>
-                <circle cx="60" cy="60" r="28" stroke="#d49b27" stroke-width="2"/>
-                <path d="M22 72L42 72L52 40L64 82L74 54L84 64L100 64" stroke="#10845c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <div class="visual-brand-lockup">
-                <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
-                <span class="visual-variant-tag">MRD</span>
-              </div>
-            </figure>
-            <div class="product-copy">
-              <h3 class="product-title"><span class="product-brand ogene-brand">OGENE<sup class="ogene-plus">+</sup></span> <span class="product-variant">MRD</span></h3>
-              <p class="product-subtitle">Methylation-based ctDNA MRD detection and response tracking</p>
-              <ul class="product-details">
-                <li>Ultra-sensitive methylation-based ctDNA detection.</li>
-                <li>Detects minimal residual disease at very low levels.</li>
-                <li>Enables early relapse prediction.</li>
-                <li>Monitors treatment response longitudinally.</li>
-                <li>Suitable for post-therapy surveillance.</li>
-              </ul>
-            </div>
-          </article>
+              <!-- 3. NOORGENIK (Skinbiology) - NEW THIRD -->
+              <article class="product-card" data-category="skinbiology" data-window-title="NOORGENIK — Skinbiology & Dermal Epigenetics" tabindex="0" role="button" aria-label="Open NOORGENIK Skinbiology">
+                <figure class="product-media-wrap visual-noorgenik">
+                  <span class="media-badge">Skinbiology</span>
+                  <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <circle cx="60" cy="60" r="32" stroke="#c2415c" stroke-width="1.8" stroke-dasharray="3 4"/>
+                    <circle cx="60" cy="60" r="18" stroke="#c2415c" stroke-width="2.2"/>
+                    <path d="M40 38 Q60 22 80 38" stroke="#c2415c" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M36 60 Q60 48 84 60" stroke="#c2415c" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M40 82 Q60 98 80 82" stroke="#c2415c" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="4" fill="#c2415c"/>
+                  </svg>
+                  <div class="visual-brand-lockup">
+                    <div class="visual-brand-group">
+                      <img src="assets/noorgenik-logo.jpg" alt="NOORGENIK" class="visual-logo visual-logo-blend" loading="lazy">
+                      <span class="visual-tagline">Decoding Biology. Defining Precision.</span>
+                    </div>
+                    <span class="visual-variant-tag tag-skin">DERMA</span>
+                  </div>
+                </figure>
+                <div class="product-copy">
+                  <h3 class="product-title"><span class="product-brand skin-brand">NOORGENIK</span></h3>
+                  <p class="product-subtitle">Skin biology, cellular longevity &amp; precision dermal epigenetics</p>
+                  <ul class="product-details">
+                    <li>Multi-pathway analysis of dermal collagen turnover, elastin integrity, and matrix metalloproteinases.</li>
+                    <li>Cellular senescence, antioxidant defense capability, and UV photo-damage susceptibility index.</li>
+                    <li>Genomic markers for barrier hydration, inflammatory dermatoses, and cutaneous hyperpigmentation.</li>
+                    <li>Translates genetic signatures into personalized skincare regimens and targeted longevity actives.</li>
+                    <li>Clinically validated biological age acceleration metrics for holistic skin health.</li>
+                  </ul>
+                </div>
+              </article>
 
-          <article class="product-card" data-category="surveillance" data-window-title="OGENE⁺ HEME — Blood Cancers" tabindex="0" role="button" aria-label="Open OGENE+ HEME Blood Cancers">
-            <figure class="product-media-wrap visual-heme">
-              <span class="media-badge">Blood Cancers</span>
-              <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                <circle cx="48" cy="52" r="24" stroke="#d96b27" stroke-width="2.5"/>
-                <circle cx="76" cy="68" r="20" stroke="#720630" stroke-width="2.5"/>
-                <circle cx="62" cy="34" r="11" stroke="#d49b27" stroke-width="2"/>
-                <path d="M38 52C44 45 52 45 58 52" stroke="#d96b27" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <div class="visual-brand-lockup">
-                <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
-                <span class="visual-variant-tag">HEME</span>
+            <!-- 4. OGENE+ TBX -->
+            <article class="product-card" data-category="oncology profiling" data-window-url="pages/ogene-tbx.html" data-window-title="OGENE⁺ TBX — Tissue Profiling" tabindex="0" role="button" aria-label="Open OGENE+ TBX Tissue Profiling">
+              <figure class="product-media-wrap visual-tbx">
+                <span class="media-badge">Tissue Profiling</span>
+                <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <path d="M35 15C35 40 85 40 85 60C85 80 35 80 35 105" stroke="#720630" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M85 15C85 40 35 40 35 60C35 80 85 80 85 105" stroke="#f08a2f" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="42" y1="28" x2="78" y2="28" stroke="#720630" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="48" y1="44" x2="72" y2="44" stroke="#720630" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="48" y1="76" x2="72" y2="76" stroke="#720630" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="42" y1="92" x2="78" y2="92" stroke="#720630" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="visual-brand-lockup">
+                  <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
+                  <span class="visual-variant-tag">TBX</span>
+                </div>
+              </figure>
+              <div class="product-copy">
+                <h3 class="product-title"><span class="product-brand ogene-brand">OGENE<sup class="ogene-plus">+</sup></span> <span class="product-variant">TBX</span></h3>
+                <p class="product-subtitle">Comprehensive DNA &amp; RNA molecular profiling on tissue</p>
+                <ul class="product-details">
+                  <li>Comprehensive DNA and RNA profiling from tumor tissue.</li>
+                  <li>Detects SNVs, indels, CNVs, gene fusions, and splice variants.</li>
+                  <li>Supports therapy selection and clinical trial matching.</li>
+                  <li>High tumor-content sequencing for robust variant detection.</li>
+                  <li>Ideal for initial diagnostic workup.</li>
+                </ul>
               </div>
-            </figure>
-            <div class="product-copy">
-              <h3 class="product-title"><span class="product-brand ogene-brand">OGENE<sup class="ogene-plus">+</sup></span> <span class="product-variant">HEME</span></h3>
-              <p class="product-subtitle">Comprehensive DNA &amp; RNA profiling for hematological cancers</p>
-              <ul class="product-details">
-                <li>Comprehensive DNA and RNA profiling for blood cancers.</li>
-                <li>Detects fusion genes, clonal evolution, and risk markers.</li>
-                <li>Supports diagnosis, prognosis, and therapy stratification.</li>
-                <li>Covers AML, ALL, MDS, MPN, and lymphomas.</li>
-                <li>Enables MRD and relapse assessment.</li>
-              </ul>
-            </div>
-          </article>
+            </article>
 
-          <article class="product-card" data-category="germline" data-window-title="OGENE⁺ HEREDITARY — Germline Risk" tabindex="0" role="button" aria-label="Open OGENE+ HEREDITARY Germline Risk">
-            <figure class="product-media-wrap visual-hereditary">
-              <span class="media-badge">Germline Risk</span>
-              <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                <circle cx="60" cy="26" r="10" stroke="#1e62a6" stroke-width="2.5"/>
-                <circle cx="34" cy="84" r="10" stroke="#147f86" stroke-width="2.5"/>
-                <circle cx="86" cy="84" r="10" stroke="#720630" stroke-width="2.5"/>
-                <path d="M60 36V56M60 56H34V74M60 56H86V74" stroke="#1e62a6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <div class="visual-brand-lockup">
-                <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
-                <span class="visual-variant-tag">HEREDITARY</span>
+            <!-- 5. OGENE+ LBX -->
+            <article class="product-card" data-category="oncology profiling" data-window-url="pages/ogene-lbx.html" data-window-title="OGENE⁺ LBX — Liquid Biopsy" tabindex="0" role="button" aria-label="Open OGENE+ LBX Liquid Biopsy">
+              <figure class="product-media-wrap visual-lbx">
+                <span class="media-badge">Liquid Biopsy</span>
+                <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <path d="M15 62C30 35 48 35 60 62C72 89 90 89 105 62" stroke="#147f86" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M15 48C32 76 48 76 60 48C72 20 88 20 105 48" stroke="#720630" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+                  <circle cx="60" cy="60" r="36" stroke="#147f86" stroke-width="1.5" stroke-dasharray="3 5"/>
+                </svg>
+                <div class="visual-brand-lockup">
+                  <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
+                  <span class="visual-variant-tag">LBX</span>
+                </div>
+              </figure>
+              <div class="product-copy">
+                <h3 class="product-title"><span class="product-brand ogene-brand">OGENE<sup class="ogene-plus">+</sup></span> <span class="product-variant">LBX</span></h3>
+                <p class="product-subtitle">Blood-based comprehensive DNA &amp; RNA profiling</p>
+                <ul class="product-details">
+                  <li>Non-invasive blood-based comprehensive DNA and RNA profiling.</li>
+                  <li>Captures real-time tumor heterogeneity.</li>
+                  <li>Enables treatment monitoring and resistance detection.</li>
+                  <li>Useful when tissue is limited or unavailable.</li>
+                  <li>Faster turnaround for dynamic treatment decisions.</li>
+                </ul>
               </div>
-            </figure>
-            <div class="product-copy">
-              <h3 class="product-title"><span class="product-brand ogene-brand">OGENE<sup class="ogene-plus">+</sup></span> <span class="product-variant">HEREDITARY</span></h3>
-              <p class="product-subtitle">Comprehensive germline DNA testing for inherited cancer risk</p>
-              <ul class="product-details">
-                <li>Comprehensive germline DNA testing for inherited cancer risk.</li>
-                <li>Covers key hereditary cancer genes for major cancer types.</li>
-                <li>Identifies pathogenic variants for risk stratification.</li>
-                <li>Supports preventive screening and family counseling.</li>
-                <li>Informs personalized surveillance and prophylactic strategies.</li>
-              </ul>
-            </div>
-          </article>
+            </article>
 
-          <article class="product-card" data-category="software" data-window-title="PrecisionAI — Unified AI Software" tabindex="0" role="button" aria-label="Open PrecisionAI Unified AI Software">
-            <figure class="product-media-wrap visual-ai">
-              <span class="media-badge">Unified AI Software</span>
-              <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                <circle cx="28" cy="36" r="6" stroke="#720630" stroke-width="2.5"/>
-                <circle cx="28" cy="84" r="6" stroke="#720630" stroke-width="2.5"/>
-                <circle cx="60" cy="60" r="9" stroke="#d49b27" stroke-width="3"/>
-                <circle cx="92" cy="36" r="6" stroke="#147f86" stroke-width="2.5"/>
-                <circle cx="92" cy="84" r="6" stroke="#147f86" stroke-width="2.5"/>
-                <path d="M33 40L52 54M33 80L52 66M68 54L87 40M68 66L87 80" stroke="#720630" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <div class="visual-brand-lockup">
-                <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
-                <span class="visual-variant-tag is-gold">PrecisionAI</span>
+            <!-- 6. OGENE+ MRD -->
+            <article class="product-card" data-category="oncology surveillance" data-window-title="OGENE⁺ MRD — MRD Monitoring" tabindex="0" role="button" aria-label="Open OGENE+ MRD Monitoring">
+              <figure class="product-media-wrap visual-mrd">
+                <span class="media-badge">MRD Monitoring</span>
+                <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <circle cx="60" cy="60" r="42" stroke="#10845c" stroke-width="2" stroke-dasharray="4 4"/>
+                  <circle cx="60" cy="60" r="28" stroke="#d49b27" stroke-width="2"/>
+                  <path d="M22 72L42 72L52 40L64 82L74 54L84 64L100 64" stroke="#10845c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="visual-brand-lockup">
+                  <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
+                  <span class="visual-variant-tag">MRD</span>
+                </div>
+              </figure>
+              <div class="product-copy">
+                <h3 class="product-title"><span class="product-brand ogene-brand">OGENE<sup class="ogene-plus">+</sup></span> <span class="product-variant">MRD</span></h3>
+                <p class="product-subtitle">Methylation-based ctDNA MRD detection and response tracking</p>
+                <ul class="product-details">
+                  <li>Ultra-sensitive methylation-based ctDNA detection.</li>
+                  <li>Detects minimal residual disease at very low levels.</li>
+                  <li>Enables early relapse prediction.</li>
+                  <li>Monitors treatment response longitudinally.</li>
+                  <li>Suitable for post-therapy surveillance.</li>
+                </ul>
               </div>
-            </figure>
-            <div class="product-copy">
-              <h3 class="product-title"><span class="product-brand">PrecisionAI</span></h3>
-              <p class="product-subtitle">Integrated Genomic Analysis + ACMG Classification</p>
-              <ul class="product-details">
-                <li>AI-based analysis software for WGS, WES, and panel data.</li>
-                <li>Integrated RNA-seq and methylation analysis workflows.</li>
-                <li>Automated prioritization, annotation, and quality-control checkpoints.</li>
-                <li>ACMG-based classification support for clinical reporting.</li>
-                <li>Single report-ready platform for molecular diagnostics teams.</li>
-              </ul>
-            </div>
-          </article>
+            </article>
+
+            <!-- 7. OGENE+ HEME -->
+            <article class="product-card" data-category="oncology surveillance" data-window-title="OGENE⁺ HEME — Blood Cancers" tabindex="0" role="button" aria-label="Open OGENE+ HEME Blood Cancers">
+              <figure class="product-media-wrap visual-heme">
+                <span class="media-badge">Blood Cancers</span>
+                <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <circle cx="48" cy="52" r="24" stroke="#d96b27" stroke-width="2.5"/>
+                  <circle cx="76" cy="68" r="20" stroke="#720630" stroke-width="2.5"/>
+                  <circle cx="62" cy="34" r="11" stroke="#d49b27" stroke-width="2"/>
+                  <path d="M38 52C44 45 52 45 58 52" stroke="#d96b27" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="visual-brand-lockup">
+                  <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
+                  <span class="visual-variant-tag">HEME</span>
+                </div>
+              </figure>
+              <div class="product-copy">
+                <h3 class="product-title"><span class="product-brand ogene-brand">OGENE<sup class="ogene-plus">+</sup></span> <span class="product-variant">HEME</span></h3>
+                <p class="product-subtitle">Comprehensive DNA &amp; RNA profiling for hematological cancers</p>
+                <ul class="product-details">
+                  <li>Comprehensive DNA and RNA profiling for blood cancers.</li>
+                  <li>Detects fusion genes, clonal evolution, and risk markers.</li>
+                  <li>Supports diagnosis, prognosis, and therapy stratification.</li>
+                  <li>Covers AML, ALL, MDS, MPN, and lymphomas.</li>
+                  <li>Enables MRD and relapse assessment.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 8. OGENE+ HEREDITARY -->
+            <article class="product-card" data-category="oncology germline" data-window-title="OGENE⁺ HEREDITARY — Germline Risk" tabindex="0" role="button" aria-label="Open OGENE+ HEREDITARY Germline Risk">
+              <figure class="product-media-wrap visual-hereditary">
+                <span class="media-badge">Germline Risk</span>
+                <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <circle cx="60" cy="26" r="10" stroke="#1e62a6" stroke-width="2.5"/>
+                  <circle cx="34" cy="84" r="10" stroke="#147f86" stroke-width="2.5"/>
+                  <circle cx="86" cy="84" r="10" stroke="#720630" stroke-width="2.5"/>
+                  <path d="M60 36V56M60 56H34V74M60 56H86V74" stroke="#1e62a6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="visual-brand-lockup">
+                  <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
+                  <span class="visual-variant-tag">HEREDITARY</span>
+                </div>
+              </figure>
+              <div class="product-copy">
+                <h3 class="product-title"><span class="product-brand ogene-brand">OGENE<sup class="ogene-plus">+</sup></span> <span class="product-variant">HEREDITARY</span></h3>
+                <p class="product-subtitle">Comprehensive germline DNA testing for inherited cancer risk</p>
+                <ul class="product-details">
+                  <li>Comprehensive germline DNA testing for inherited cancer risk.</li>
+                  <li>Covers key hereditary cancer genes for major cancer types.</li>
+                  <li>Identifies pathogenic variants for risk stratification.</li>
+                  <li>Supports preventive screening and family counseling.</li>
+                  <li>Informs personalized surveillance and prophylactic strategies.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 9. PrecisionAI -->
+            <article class="product-card" data-category="software" data-window-title="PrecisionAI — Unified AI Software" tabindex="0" role="button" aria-label="Open PrecisionAI Unified AI Software">
+              <figure class="product-media-wrap visual-ai">
+                <span class="media-badge">Unified AI Software</span>
+                <svg class="visual-motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <circle cx="28" cy="36" r="6" stroke="#720630" stroke-width="2.5"/>
+                  <circle cx="28" cy="84" r="6" stroke="#720630" stroke-width="2.5"/>
+                  <circle cx="60" cy="60" r="9" stroke="#d49b27" stroke-width="3"/>
+                  <circle cx="92" cy="36" r="6" stroke="#147f86" stroke-width="2.5"/>
+                  <circle cx="92" cy="84" r="6" stroke="#147f86" stroke-width="2.5"/>
+                  <path d="M33 40L52 54M33 80L52 66M68 54L87 40M68 66L87 80" stroke="#720630" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="visual-brand-lockup">
+                  <img src="assets/ogene-logo.png" alt="OGene+ — Decoding Biology. Defining Precision." class="visual-logo" loading="lazy">
+                  <span class="visual-variant-tag is-gold">PrecisionAI</span>
+                </div>
+              </figure>
+              <div class="product-copy">
+                <h3 class="product-title"><span class="product-brand">PrecisionAI</span></h3>
+                <p class="product-subtitle">Integrated Genomic Analysis + ACMG Classification</p>
+                <ul class="product-details">
+                  <li>AI-based analysis software for WGS, WES, and panel data.</li>
+                  <li>Integrated RNA-seq and methylation analysis workflows.</li>
+                  <li>Automated prioritization, annotation, and quality-control checkpoints.</li>
+                  <li>ACMG-based classification support for clinical reporting.</li>
+                  <li>Single report-ready platform for molecular diagnostics teams.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
         </div>
+
+        <button class="carousel-arrow carousel-arrow-prev" id="slider-prev" type="button" aria-label="Previous slide" title="Previous products">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="carousel-arrow carousel-arrow-next" id="slider-next" type="button" aria-label="Next slide" title="Next products">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="slider-pagination" id="slider-pagination" aria-label="Slide indicators"></div>
       </div>
     </section>
 
@@ -444,6 +662,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=5.0"></script>
 </body>
 </html>

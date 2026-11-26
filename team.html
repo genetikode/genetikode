@@ -54,28 +54,85 @@
       <section class="section reveal">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Core Team</p>
-          <h2>Executive leadership</h2>
+          <p class="eyebrow">Leadership</p>
+          <h2>Board of Directors &amp; Leadership</h2>
+        </div>
+        <div class="people-grid leadership-grid leadership-grid-two">
+          <article class="person-card">
+            <div class="person-photo-wrap">
+              <img src="assets/zamir-ahmad.png" alt="Dr. Zamir Ahmad — Co-founder and Director" class="person-photo">
+            </div>
+            <h3>Dr. Zamir Ahmad</h3>
+            <p class="person-role">Co-founder and Director</p>
+            <p class="person-expertise">Chief Executive Officer</p>
+            <p>Experienced in leading high-growth healthcare and biotechnology ventures, building scalable diagnostic platforms, and driving strategic expansion across research, clinical, and commercial domains. Committed to advancing next-generation oncology and personalized healthcare by integrating scientific excellence, digital innovation, and patient-centered impact.</p>
+          </article>
+
+          <article class="person-card person-clickable" id="samreen-card" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="View Samreen Raeen detailed bio">
+            <div class="person-photo-wrap">
+              <img src="assets/samreen-raeen.jpg" alt="Samreen Raeen — Co-founder and Director" class="person-photo">
+              <span class="person-click-hint">
+                <svg viewBox="0 0 20 20" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 12H9v-2h2v2zm0-4H9V6h2v4z"/></svg>
+                Click to view bio
+              </span>
+            </div>
+            <h3>Samreen Raeen</h3>
+            <p class="person-role">Co-founder and Director</p>
+            <p class="person-expertise">Financial Strategy &amp; Business Management Expert</p>
+            <p class="person-teaser">Holds an MBA from University of Mumbai with deep expertise in financial planning, strategic resource allocation, and organizational growth.</p>
+            <button type="button" class="person-more-btn">Read Full Bio &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Scientific &amp; Commercial Leadership</p>
+          <h2>Translational oncology &amp; commercial expansion</h2>
         </div>
         <div class="people-grid">
           <article class="person-card">
-            <h3>Dr. Zamir Ahmad</h3>
-            <p class="person-role">Chief Executive Officer</p>
-            <p>Experienced in leading high-growth healthcare and biotechnology ventures, building scalable diagnostic platforms, and driving strategic expansion across research, clinical, and commercial domains. Committed to advancing next-generation oncology and personalized healthcare by integrating scientific excellence, digital innovation, and patient-centered impact.</p>
-          </article>
-          <article class="person-card">
-            <h3>Dr. Sathiya Naran, Ph.D.</h3>
-            <p class="person-role">Chief Technology Officer</p>
-            <p>A cancer genomics scientist whose work spans translational oncology, epigenetics, and using artificial intelligence in solving healthcare problems. His publication record reflects a strong focus on molecular mechanisms of cancer progression, including tumor genomics, alternative splicing, and clinically relevant biomarker discovery in solid tumors.</p>
-          </article>
-          <article class="person-card">
+            <div class="person-photo-wrap">
+              <img src="assets/syed-bukhari.jpg" alt="Dr. Syed Bukhari, Ph.D. — Chief Business Officer" class="person-photo">
+            </div>
             <h3>Dr. Syed Bukhari, Ph.D.</h3>
             <p class="person-role">Chief Business Officer</p>
-            <p>Has strategic leadership in scaling NGS diagnostics businesses at the intersection of precision medicine, commercial growth, and AI/ML-driven innovation. Experienced in building partnerships, expanding market access, and translating advanced genomic and data science capabilities into clinically and commercially impactful solutions. Focused on accelerating growth through intelligent diagnostics, digital health integration, and business models that advance personalized oncology and next-generation healthcare.</p>
+            <p>Has strategic leadership in scaling NGS diagnostics businesses at the intersection of precision medicine, commercial growth, and AI/ML-driven innovation. Experienced in building partnerships, expanding market access, and translating advanced genomic and data science capabilities into clinically and commercially impactful solutions.</p>
+          </article>
+          <article class="person-card">
+            <div class="person-photo-wrap">
+              <img src="assets/basharat-shafi.png" alt="Basharat Shafi — Expert Engagement and Product Experience" class="person-photo">
+            </div>
+            <h3>Basharat Shafi</h3>
+            <p class="person-role">Expert — Engagement &amp; Product Experience</p>
+            <p class="person-expertise">Product Experience &amp; Stakeholder Engagement</p>
+            <p>Directs clinical engagement, product experience architecture, and user workflows across Genetikode's digital oncology and genomic diagnostics platforms, ensuring translational tools deliver intuitive, high-impact clinical utility.</p>
           </article>
         </div>
-            </div>
+      </div>
     </section>
+
+    <!-- Samreen Raeen Detailed Bio Modal -->
+    <div id="bioModal" class="bio-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bioModalTitle">
+      <div class="bio-modal-window">
+        <button type="button" class="bio-modal-close" id="bioModalClose" aria-label="Close bio">&times;</button>
+        <div class="bio-modal-header">
+          <img src="assets/samreen-raeen.jpg" alt="Samreen Raeen" class="bio-modal-avatar">
+          <div>
+            <h2 id="bioModalTitle">Samreen Raeen</h2>
+            <p class="bio-modal-role">Co-founder and Director</p>
+            <p class="bio-modal-focus">Financial Strategy &amp; Business Management Expert</p>
+          </div>
+        </div>
+        <div class="bio-modal-body">
+          <p>Samreen holds a Master of Business Administration (MBA) from the University of Mumbai, with a strong foundation in financial management, business strategy, and organizational leadership. She brings expertise in financial planning, budgeting, business performance analysis, and strategic resource management, combining financial insight with a results-driven approach to business growth.</p>
+          <p>With a focus on financial strategy, corporate finance, and operational efficiency, she works towards strengthening financial performance, optimizing resource allocation, and supporting informed business decision-making.</p>
+          <p>Her approach integrates financial discipline with strategic business objectives, helping organizations improve financial sustainability, identify growth opportunities, and build long-term value. Through effective financial planning and management, she contributes to aligning financial priorities with broader organizational goals.</p>
+        </div>
+      </div>
+    </div>
 
       <section class="section reveal">
       <div class="container">
@@ -85,29 +142,48 @@
         </div>
         <div class="people-grid advisory-grid">
           <article class="person-card">
+            <div class="person-photo-wrap">
+              <img src="assets/suhas-vasaikar.jpg" alt="Suhas Vasaikar Ph.D., MBA" class="person-photo">
+            </div>
             <h3>Suhas Vasaikar Ph.D., MBA</h3>
             <p class="person-role">Associate Director Translational Oncology Bioinformatics</p>
             <p class="person-meta">Indian Institute of Technology, Delhi</p>
             <p class="person-meta">Mountlake Terrace, Washington, United States</p>
           </article>
+
           <article class="person-card">
+            <div class="person-photo-wrap">
+              <img src="assets/ananta-paine.jpg" alt="Ananta Paine Ph.D." class="person-photo">
+            </div>
             <h3>Ananta Paine Ph.D.</h3>
             <p class="person-role">AI x Biotech Strategist | Oncology &amp; Immunotherapy Expert | Bridging Science, Investment &amp; Innovation | Driving the Future of Drug Discovery | Immunotherapy Advocate | Art &amp; Yoga Enthusiast</p>
             <p class="person-meta">Cambridge, Massachusetts, United States</p>
           </article>
+
           <article class="person-card">
-            <h3>Prof. Santasree Banerjee</h3>
-            <p class="person-role">Professor at Jilin University, China</p>
-          </article>
-          <article class="person-card">
+            <div class="person-photo-wrap">
+              <img src="assets/imad-abugessaisa.jpg" alt="Imad Abugessaisa Ph.D" class="person-photo">
+            </div>
             <h3>Imad Abugessaisa Ph.D</h3>
             <p class="person-role">Professor at The University of Osaka</p>
             <p class="person-meta">Osaka University</p>
             <p class="person-meta">Suita, Osaka, Japan</p>
           </article>
+
           <article class="person-card">
+            <div class="person-photo-wrap">
+              <img src="assets/tarique-hasan.jpg" alt="Tarique N. Hasan, Ph. D" class="person-photo">
+            </div>
             <h3>Tarique N. Hasan, Ph. D</h3>
             <p class="person-role">Laboratory Manager at Pure Health, Abu Dhabi, UAE CoE Genomics, PureLab, STMC, Al Ain, UAE</p>
+          </article>
+
+          <article class="person-card">
+            <div class="person-photo-wrap">
+              <img src="assets/santasree-banerjee.jpg" alt="Prof. Santasree Banerjee" class="person-photo">
+            </div>
+            <h3>Prof. Santasree Banerjee</h3>
+            <p class="person-role">Professor at Jilin University, China</p>
           </article>
         </div>
             </div>
