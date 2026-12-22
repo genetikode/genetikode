@@ -811,6 +811,17 @@ img {
     radial-gradient(circle at 15% 88%, rgba(245, 158, 11, 0.12), transparent 48%);
 }
 
+.product-media-wrap.visual-sportsgenik::before {
+  background:
+    radial-gradient(circle at 88% 22%, rgba(30, 98, 166, 0.18), transparent 52%),
+    radial-gradient(circle at 15% 88%, rgba(158, 27, 50, 0.1), transparent 48%);
+}
+
+.visual-variant-tag.tag-sports {
+  background: #1e62a6;
+  box-shadow: 0 4px 12px rgba(30, 98, 166, 0.25);
+}
+
 .visual-variant-tag.tag-cardio {
   background: #9e1b32;
   box-shadow: 0 4px 12px rgba(158, 27, 50, 0.25);
@@ -836,6 +847,10 @@ img {
 
 .neuro-brand {
   color: #720630;
+}
+
+.sports-brand {
+  color: #1e62a6;
 }
 
 .skin-brand {

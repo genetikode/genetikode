@@ -316,7 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
       winWindow.classList.remove("is-maximized");
       resetWindowPosition();
 
-      const titleText = card.getAttribute("data-window-title") || "OGENE⁺ Viewer";
+      const titleText = card.getAttribute("data-window-title") || "Genetikode Viewer";
       const windowUrl = card.getAttribute("data-window-url");
       if (winTitle) winTitle.textContent = titleText;
 
